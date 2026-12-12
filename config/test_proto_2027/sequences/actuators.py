@@ -338,6 +338,45 @@ async def arm_right_left_take_high():
     await asyncio.sleep(0.1)
 
 
+right_lift_prep_grab  = 200
+left_lift_prep_grab   = 200
+
+bras_d_g_prep_grab_step0 = {
+    'epaule_d': 2600,
+    'coude_d': 525,
+    'epaule_g': 1490,
+    'coude_g': 505,
+}
+
+@robot.sequence
+async def arm_right_left_prep_grab():
+    global left_lift_prep_grab
+    global right_lift_prep_grab
+    await goldo_lift_move(GoldoLift.Left, left_lift_prep_grab)
+    await goldo_lift_move(GoldoLift.Right, right_lift_prep_grab)
+    await asyncio.sleep(0.3)
+    await servos.moveMultiple(bras_d_g_prep_grab_step0, speed=1)
+    await asyncio.sleep(0.1)
+
+
+bras_d_g_grab_step0 = {
+    'epaule_d': 2320,
+    'coude_d': 525,
+    'epaule_g': 1770,
+    'coude_g': 505,
+}
+
+@robot.sequence
+async def arm_right_left_grab():
+    global left_lift_prep_grab
+    global right_lift_prep_grab
+    await goldo_lift_move(GoldoLift.Left, left_lift_prep_grab)
+    await goldo_lift_move(GoldoLift.Right, right_lift_prep_grab)
+    await asyncio.sleep(0.3)
+    await servos.moveMultiple(bras_d_g_grab_step0, speed=1)
+    await asyncio.sleep(0.1)
+
+
 
 @robot.sequence
 async def goldo_lifts_test_initialize():

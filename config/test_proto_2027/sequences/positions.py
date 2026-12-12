@@ -24,7 +24,8 @@ class BluePoses:
     # TEST PROTO
     Action0_traj0_wp1 = (  1.000,  1.000,  -90)
     Action0_traj0_wp2 = (  1.500,  0.500,  -90)
-    Action0_traj0_wp3 = (  1.500,  0.300,  -90)
+    #Action0_traj0_wp3 = (  1.500,  0.300,  -90)
+    Action0_traj0_wp3 = (  1.500,  0.210,  -90)
 
     Final_escape_wp0  = (  1.000,  1.000,   90)
     Final_escape_wp1  = (  1.000,  1.200,   90)
