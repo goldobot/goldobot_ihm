@@ -19,32 +19,43 @@ class Side:
 # BLUE : ZONE 1
 class BluePoses:
     # Poses de depart
-    Start_pose        = (  1.000,  1.200,  -90)
+    Start_pose         = (  1.000,  1.200,  -90)
 
     # TEST PROTO
-    Action0_traj0_wp1 = (  1.000,  1.000,  -90)
-    Action0_traj0_wp2 = (  1.500,  0.500,  -90)
-    #Action0_traj0_wp3 = (  1.500,  0.300,  -90)
-    Action0_traj0_wp3 = (  1.500,  0.210,  -90)
+    Action0_traj_prise_wp1  = (  1.000,  1.000,  -90)
+    Action0_traj_prise_wp2  = (  1.500,  0.500,  -90)
+    Action0_traj_prise_wp3  = (  1.500,  0.300,  -90)
 
-    Final_escape_wp0  = (  1.000,  1.000,   90)
-    Final_escape_wp1  = (  1.000,  1.200,   90)
-    Final_pose_wp     = (  1.000,  1.200,   90)
+    Action0_prise_wp        = (  1.500,  0.210,  -90)
+
+    Action0_depose_wp       = (  1.000,  0.900,  -90)
+
+    Action0_final_wp        = (  1.000,  1.200,  -90)
+
+    Final_escape_wp0        = (  1.000,  1.000,   90)
+    Final_escape_wp1        = (  1.000,  1.200,   90)
+    Final_pose_wp           = (  1.000,  1.200,   90)
 
 
 # YELLOW : ZONE 2
 class YellowPoses:
     # Poses de depart
-    Start_pose        = symetrie(BluePoses.Start_pose)
+    Start_pose              = symetrie(BluePoses.Start_pose)
 
-    # REAL
-    Action0_traj0_wp1 = symetrie(BluePoses.Action0_traj0_wp1)
-    Action0_traj0_wp2 = symetrie(BluePoses.Action0_traj0_wp2)
-    Action0_traj0_wp3 = symetrie(BluePoses.Action0_traj0_wp3)
+    # TEST PROTO
+    Action0_traj_prise_wp1  = symetrie(BluePoses.Action0_traj_prise_wp1)
+    Action0_traj_prise_wp2  = symetrie(BluePoses.Action0_traj_prise_wp2)
+    Action0_traj_prise_wp3  = symetrie(BluePoses.Action0_traj_prise_wp3)
 
-    Final_escape_wp0  = symetrie(BluePoses.Final_escape_wp0)
-    Final_escape_wp1  = symetrie(BluePoses.Final_escape_wp1)
-    Final_pose_wp     = symetrie(BluePoses.Final_pose_wp)
+    Action0_prise_wp        = symetrie(BluePoses.Action0_prise_wp)
+
+    Action0_depose_wp       = symetrie(BluePoses.Action0_depose_wp)
+
+    Action0_final_wp        = symetrie(BluePoses.Action0_final_wp)
+
+    Final_escape_wp0        = symetrie(BluePoses.Final_escape_wp0)
+    Final_escape_wp1        = symetrie(BluePoses.Final_escape_wp1)
+    Final_pose_wp           = symetrie(BluePoses.Final_pose_wp)
 
 
 @robot.sequence

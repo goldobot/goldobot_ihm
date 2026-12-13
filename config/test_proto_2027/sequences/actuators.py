@@ -355,7 +355,7 @@ async def arm_right_left_prep_grab():
     await goldo_lift_move(GoldoLift.Left, left_lift_prep_grab)
     await goldo_lift_move(GoldoLift.Right, right_lift_prep_grab)
     await asyncio.sleep(0.3)
-    await servos.moveMultiple(bras_d_g_prep_grab_step0, speed=1)
+    await servos.moveMultiple(bras_d_g_prep_grab_step0, speed=0.5)
     await asyncio.sleep(0.1)
 
 
@@ -373,7 +373,7 @@ async def arm_right_left_grab():
     await goldo_lift_move(GoldoLift.Left, left_lift_prep_grab)
     await goldo_lift_move(GoldoLift.Right, right_lift_prep_grab)
     await asyncio.sleep(0.3)
-    await servos.moveMultiple(bras_d_g_grab_step0, speed=1)
+    await servos.moveMultiple(bras_d_g_grab_step0, speed=0.2)
     await asyncio.sleep(0.1)
 
 

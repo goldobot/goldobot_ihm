@@ -112,13 +112,15 @@ async def start_match():
     #robot._adversary_detection_enable = True
     #await lidar.start()
 
-    try:
-        await action_0()
-        await asyncio.sleep(0.1)
-    except:
-        print ("EXCEPTION!")
-        await escape_procedure(poses.Final_escape_wp0)
-        await asyncio.sleep(0.1)
+    #try:
+    #    await action_0()
+    #    await asyncio.sleep(0.1)
+    #except:
+    #    print ("EXCEPTION!")
+    #    #await escape_procedure(poses.Final_escape_wp0)
+    #    await asyncio.sleep(120.0)
+    await action_0()
+    await asyncio.sleep(0.1)
 
     # FIXME : TODO
 
@@ -144,27 +146,74 @@ async def action_0():
     print("=======")
     print()
 
-    #await actuators.arm_right_left_prep_take()
-    await asyncio.sleep(0.5)
-
-    await propulsion.pointTo(poses.Action0_traj0_wp1, global_turn_speed)
+    await propulsion.pointTo(poses.Action0_traj_prise_wp1, global_turn_speed)
     await asyncio.sleep(global_short_sleep)
     p0_x = propulsion.pose.position.x
     p0_y = propulsion.pose.position.y
-    Action0_traj0 = [
+    Action0_traj_prise = [
         (p0_x, p0_y, 0),
-        poses.Action0_traj0_wp1,
-        poses.Action0_traj0_wp2,
-        poses.Action0_traj0_wp3
+        poses.Action0_traj_prise_wp1,
+        poses.Action0_traj_prise_wp2,
+        poses.Action0_traj_prise_wp3
     ]
-    await propulsion.trajectorySpline(Action0_traj0, speed=global_long_speed)
-    await asyncio.sleep(0.1)
+    await propulsion.trajectorySpline(Action0_traj_prise, speed=global_long_speed)
+    await asyncio.sleep(global_short_sleep)
 
-    await propulsion.faceDirection(poses.Start_pose[2], 1)
-    await asyncio.sleep(0.1)
+    await propulsion.faceDirection(poses.Action0_prise_wp[2], 1)
+    await asyncio.sleep(global_short_sleep)
+
+    await asyncio.sleep(0.3)
+
+    print ("ARMS PREP GRAB")
+    await actuators.arm_right_left_prep_grab()
+    await asyncio.sleep(0.3)
+
+    #await propulsion.pointTo(poses.Action0_prise_wp, global_turn_speed)
+    #await asyncio.sleep(global_short_sleep)
+
+    print ("MOVE TO TARGET")
+    await propulsion.moveToRetry(poses.Action0_prise_wp, global_long_speed)
+    await asyncio.sleep(global_short_sleep)
+
+    await propulsion.setAccelerationLimits(1,1,2,2)
+
+    await asyncio.sleep(0.3)
+
+    print ("ARMS GRAB")
+    await actuators.arm_right_left_grab()
+    await asyncio.sleep(0.3)
+
+    print ("POINT TO DEPOSE")
+    await propulsion.pointTo(pt=poses.Action0_depose_wp, yaw_rate=global_turn_speed, back=True)
+    await asyncio.sleep(global_short_sleep)
+
+    print ("MOVE TO DEPOSE")
+    await propulsion.moveToRetry(poses.Action0_depose_wp, global_long_speed)
+    await asyncio.sleep(global_short_sleep)
+
+    print ("FACE DIRECTION DEPOSE")
+    await propulsion.faceDirection(poses.Action0_depose_wp[2], 1)
+    await asyncio.sleep(global_short_sleep)
+
+    await asyncio.sleep(0.3)
+
+    print ("ARMS UNGRAB")
+    await actuators.arm_right_left_prep_grab()
+    await asyncio.sleep(0.3)
+
+    #await propulsion.pointTo(poses.pt=Action0_final_wp, yaw_rate=global_turn_speed, back=True)
+    #await asyncio.sleep(global_short_sleep)
+    #await propulsion.moveToRetry(poses.Action0_final_wp, global_long_speed)
+    #await asyncio.sleep(global_short_sleep)
+
+    await propulsion.setAccelerationLimits(1,1,20,20)
+
+    print ("FINAL TRANSLATION")
+    await propulsion.translation(-0.200, global_long_speed)
+    await asyncio.sleep(global_short_sleep)
 
     # FIXME : TODO
-    await asyncio.sleep(60.0)
+    await asyncio.sleep(120.0)
 
 
 #=================================================================================
